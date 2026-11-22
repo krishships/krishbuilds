@@ -10,31 +10,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf7f5; --surface:#fff; --surface-2:#f3ede8;
-    --border:rgba(31,26,22,.10); --border-strong:rgba(31,26,22,.18);
-    --text:#1f1a16; --text-dim:#6b6259;
-    --accent:#c2410c; --accent-dim:rgba(194,65,12,.10);
-    --sage:#65a30d; --sage-dim:rgba(101,163,13,.12);
+    /* dark-first: deep teal-slate ground, cyan primary, lime secondary */
+    --bg:#050b11; --bg-2:#071320;
+    --surface:#0a1620; --surface-2:#0d1e2b;
+    --border:rgba(140,220,240,.12); --border-strong:rgba(140,220,240,.22);
+    --text:#dceef5; --text-dim:#7f9aa8;
+    --accent:#1fb6cf; --accent-dim:rgba(31,182,207,.13);
+    --sage:#8fc93a; --sage-dim:rgba(143,201,58,.13);
+    --glow-1:rgba(31,182,207,.10); --glow-2:rgba(143,201,58,.07);
+    --bar:#040a10; --bar-text:#cfe8f2;
     --font-display:"Instrument Serif",Georgia,serif;
     --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
     --font-mono:"IBM Plex Mono",ui-monospace,monospace;
-    --radius:14px; --max:1120px;
+    --radius:14px; --max:1200px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#15120f;--surface:#1d1916;--surface-2:#262019;--border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.16);
-    --text:#f4ece4;--text-dim:#a99e92;--accent:#f97316;--accent-dim:rgba(249,115,22,.14);--sage:#a3e635;--sage-dim:rgba(163,230,53,.14)}
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f6fdfe;--bg-2:#eef9fb;--surface:#fff;--surface-2:#e8f6f9;
+    --border:rgba(8,60,75,.12);--border-strong:rgba(8,60,75,.22);
+    --text:#06222c;--text-dim:#4a6d78;
+    --accent:#0891b2;--accent-dim:rgba(8,145,178,.10);
+    --sage:#4d7c0f;--sage-dim:rgba(77,124,15,.12);
+    --glow-1:rgba(34,211,238,.22);--glow-2:rgba(163,230,53,.18);
+    --bar:#06222c;--bar-text:#dff7ff}
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#050b11}
   body{margin:0;color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
-    background:radial-gradient(900px 420px at 10% -10%,var(--accent-dim),transparent 70%),
-    radial-gradient(700px 380px at 95% 2%,var(--sage-dim),transparent 72%),var(--bg)}
+    background:
+      radial-gradient(1000px 520px at 8% -12%, var(--glow-1), transparent 68%),
+      radial-gradient(820px 460px at 96% 4%, var(--glow-2), transparent 70%),
+      radial-gradient(600px 600px at 50% 120%, var(--glow-1), transparent 72%),
+      linear-gradient(180deg, var(--bg), var(--bg-2) 60%, var(--bg));
+    background-repeat:no-repeat;
+    min-height:100dvh;
+    overscroll-behavior-y:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
   a{color:inherit}
 
   /* ---------- top bar (one bar) ---------- */
   .top{position:sticky;top:0;z-index:60}
-  .bar{background:#1a1a1a;color:#f2f2f2;display:flex;align-items:center;gap:4px;padding:0 12px;height:56px}
+  .bar{background:var(--bar);color:var(--bar-text);display:flex;align-items:center;gap:4px;padding:0 12px;height:58px;
+    border-bottom:1px solid var(--border);box-shadow:0 1px 0 rgba(34,211,238,.10)}
   .bar .wordmark{font-family:var(--font-body);font-weight:600;font-size:19px;letter-spacing:-.02em;color:#fff;
     text-decoration:none;padding:0 8px 0 4px;white-space:nowrap}
   .bar .spacer{flex:1}
@@ -49,10 +65,10 @@
   .tab{font:14px var(--font-body);background:none;border:0;color:rgba(255,255,255,.72);cursor:pointer;
     padding:8px 11px;border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
   .tab:hover{color:#fff;background:rgba(255,255,255,.10)}
-  .tab[aria-selected="true"]{color:#ff8b5e;background:rgba(217,119,87,.18);font-weight:500}
+  .tab[aria-selected="true"]{color:var(--accent);background:var(--accent-dim);font-weight:500}
   @media (max-width:640px){
     .bar{height:52px;padding:0 6px;gap:0}
-    .bar .wordmark,.bar #searchBtn,.bar #gridBtn,.bar .ic[href^="#contact"]{display:none}
+    .bar .wordmark,.bar #gridBtn,.bar .ic[href^="#contact"]{display:none}
     .bar .spacer{display:none}
     .bar .avatar{margin-left:auto}
     .bar .ic{width:34px;height:34px}
@@ -61,18 +77,66 @@
     .bar .avatar{margin-left:2px}
   }
 
-  .menu{position:absolute;left:10px;right:10px;top:54px;max-width:420px;background:var(--surface);
-    border:1px solid var(--border-strong);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.22);padding:8px;z-index:70}
+  .menu{position:absolute;left:12px;top:64px;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;padding:6px;z-index:70;
+    box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.06),0 0 40px rgba(34,211,238,.10)}
   .menu[hidden]{display:none}
   .menu a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:14.5px;color:var(--text)}
   .menu a span{display:block;font-size:12.5px;color:var(--text-dim)}
   .menu a:hover{background:var(--surface-2);color:var(--accent)}
+
+  .barsearch{display:flex;align-items:center;gap:8px;flex:1;max-width:460px;margin:0 8px;
+    background:rgba(255,255,255,.08);border:1px solid var(--border-strong);border-radius:999px;padding:5px 12px;color:var(--bar-text)}
+  .barsearch[hidden]{display:none}
+  .barsearch svg{flex:0 0 auto;opacity:.75}
+  .barsearch input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--bar-text);
+    font:14.5px var(--font-body);padding:2px 0}
+  .barsearch input::placeholder{color:rgba(223,247,255,.55)}
+  .barsearch button{background:none;border:0;color:var(--bar-text);font-size:20px;line-height:1;cursor:pointer;opacity:.7;padding:0 2px}
+  .barsearch button:hover{opacity:1}
+  .tabs.hide{display:none}
+  body.searching .kbd,body.searching #searchBtn,body.searching .bar .avatar{display:none}
+  .search.noinput input{display:none}
+  .search.noinput #searchResults{margin-top:0}
+
+  .search{position:absolute;left:50%;transform:translateX(-50%);top:66px;width:min(560px,calc(100vw - 24px));
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;padding:10px;z-index:75;
+    box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(34,211,238,.12)}
+  .search[hidden]{display:none}
+  .search input{width:100%;font:15px var(--font-body);color:var(--text);background:var(--surface-2);
+    border:1px solid var(--border-strong);border-radius:9px;padding:10px 12px;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  #searchResults{display:grid;gap:2px;margin-top:8px;max-height:min(52vh,360px);overflow:auto;padding-bottom:4px}
+  #searchResults a{display:flex;align-items:baseline;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--text)}
+  #searchResults a small{margin-left:auto;color:var(--text-dim);font-size:12px;white-space:nowrap}
+  #searchResults a:hover,#searchResults a.sel{background:var(--surface-2);color:var(--accent)}
+  #searchResults .none{font-size:13.5px;color:var(--text-dim);padding:10px}
+  .searchhint{font-size:11.5px;color:var(--text-dim);margin:8px 2px 0;font-family:var(--font-mono)}
+  #searchResults .grp{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);padding:10px 10px 4px}
+  #searchResults a small{color:var(--text-dim)}
+  #searchResults a .t{font-weight:500}
+  .kbd{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;border:1px solid var(--border-strong);
+    border-radius:5px;padding:2px 6px;color:var(--text-dim);margin-left:2px}
+  @media (max-width:820px){.kbd{display:none}}
 
   /* ---------- panels ---------- */
   .panel{display:none}
   .panel.on{display:block}
 
   header.hero{padding:56px 0 40px}
+  .hero-grid{display:grid;gap:28px;grid-template-columns:1fr}
+  @media (min-width:940px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:start}}
+  .live-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:18px;
+    box-shadow:0 18px 50px rgba(0,0,0,.18)}
+  @media (prefers-color-scheme: light){.live-card{box-shadow:0 18px 50px rgba(6,34,44,.08)}}
+  .live-card h4{margin:0 0 10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent)}
+  .live-card a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 0;border-top:1px solid var(--border);font-size:14px}
+  .live-card a:first-of-type{border-top:0}
+  .live-card a:hover{color:var(--accent)}
+  .live-card a .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);flex:0 0 auto;box-shadow:0 0 8px var(--sage)}
+  .live-card a small{margin-left:auto;color:var(--text-dim);font-size:12px}
   .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
     display:flex;align-items:center;gap:9px;margin-bottom:16px;flex-wrap:wrap}
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
@@ -99,10 +163,10 @@
   .cover::after{content:"";position:absolute;inset:0;background:
     radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.18),transparent 60%),
     repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
-  .cv1{background:linear-gradient(135deg,#c2410c,#7c2d12)}
-  .cv2{background:linear-gradient(135deg,#0f766e,#0b3b39)}
-  .cv3{background:linear-gradient(135deg,#1e3a5f,#0d1b2a)}
-  .cv4{background:linear-gradient(135deg,#a16207,#5b3a06)}
+  .cv1{background:linear-gradient(135deg,#0b5a6e,#041f2a)}
+  .cv2{background:linear-gradient(135deg,#3d6512,#111f06)}
+  .cv3{background:linear-gradient(135deg,#0e4a5c,#06141c)}
+  .cv4{background:linear-gradient(135deg,#334f10,#0d1a08)}
   .cover .badge{position:absolute;left:10px;top:10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;
     text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;border-radius:5px;padding:3px 7px;z-index:3}
 
@@ -165,6 +229,12 @@
       <button class="tab" role="tab" data-tab="contact" aria-selected="false">Contact</button>
     </div>
     <div class="spacer"></div>
+    <div class="barsearch" id="barSearch" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="barSearchInput" type="text" placeholder="Search this site" aria-label="Search this site" autocomplete="off">
+      <button id="barSearchClose" aria-label="Close search">&times;</button>
+    </div>
+    <span class="kbd" aria-hidden="true">&#8984;K</span>
     <button class="ic" id="searchBtn" aria-label="Search">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
@@ -182,9 +252,15 @@
     <a href="#home" data-tab="home">Home <span>who I am, what I build</span></a>
     <a href="#games" data-tab="games">Games <span>four published Godot builds</span></a>
     <a href="#ai" data-tab="ai">AI tools <span>agent + Wikipedia answers</span></a>
-    <a href="#contact" data-tab="contact">Contact <span>Discord or the form</span></a>
+    <a href="#contact" data-tab="contact">Contact <span>Discord or email</span></a>
     <a href="https://got-this.itch.io/" target="_blank" rel="noopener">itch.io <span>play the games &nearr;</span></a>
-    <a href="https://malwarenever-gif.github.io/krishdev-folderai/agent" target="_blank" rel="noopener">Folder AI Agent <span>open the app &nearr;</span></a>
+    <a href="https://krishships.github.io/krishdev-folderai/agent" target="_blank" rel="noopener">Folder AI Agent <span>open the app &nearr;</span></a>
+  </div>
+
+  <div class="search" id="search" hidden>
+    <input id="searchInput" type="search" placeholder="Search this site &mdash; games, AI tools, contact" aria-label="Search this site" autocomplete="off">
+    <div id="searchResults"></div>
+    <p class="searchhint">Enter opens the first result &middot; Esc closes</p>
   </div>
 </div>
 
@@ -193,16 +269,29 @@
   <!-- ================= HOME ================= -->
   <div class="panel on" id="panel-home" role="tabpanel">
     <header class="hero">
-      <div class="eyebrow">Godot games &middot; AI tools &middot; open for small projects</div>
-      <h1>I build games and <em>AI</em> tools.</h1>
-      <p class="lede">
-        I'm Got_this. I make 2D and 3D games in Godot, and websites where AI does real work &mdash;
-        chatting, reading a file you hand it, and answering from sources instead of guessing.
-        Small, well-scoped jobs are my favourite kind: you get something working, not a plan.
-      </p>
-      <div class="links">
-        <a class="btn btn--primary" href="#games" data-tab="games">See the games</a>
-        <a class="btn" href="#ai" data-tab="ai">Try the AI tools</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Godot games &middot; AI tools &middot; open for small projects</div>
+          <h1>I build games and <em>AI</em> tools.</h1>
+          <p class="lede">
+            I'm Got_this. I make 2D and 3D games in Godot, and websites where AI does real work &mdash;
+            chatting, reading a file you hand it, and answering from sources instead of guessing.
+            Small, well-scoped jobs are my favourite kind: you get something working, not a plan.
+          </p>
+          <div class="links">
+            <a class="btn btn--primary" href="#games" data-tab="games">See the games</a>
+            <a class="btn" href="#ai" data-tab="ai">Try the AI tools</a>
+          </div>
+        </div>
+        <div class="live-card">
+          <h4>Live right now</h4>
+          <a href="https://krishships.github.io/krishdev-folderai/agent" target="_blank" rel="noopener">
+            <span class="dot"></span>Folder AI Agent <small>coding assistant</small></a>
+          <a href="https://krishships.github.io/krishdev-folderai/" target="_blank" rel="noopener">
+            <span class="dot"></span>Wikipedia answers <small>no AI API</small></a>
+          <a href="https://got-this.itch.io/" target="_blank" rel="noopener">
+            <span class="dot"></span>Four games <small>itch.io</small></a>
+        </div>
       </div>
     </header>
 
@@ -323,7 +412,7 @@
               <li>Explains Godot 4 errors in plain language</li>
               <li>No signup, no key</li>
             </ul>
-            <a class="btn btn--primary" href="https://malwarenever-gif.github.io/krishdev-folderai/agent" target="_blank" rel="noopener">Open the agent &rarr;</a>
+            <a class="btn btn--primary" href="https://krishships.github.io/krishdev-folderai/agent" target="_blank" rel="noopener">Open the agent &rarr;</a>
           </div>
         </div>
         <div class="proj">
@@ -338,7 +427,7 @@
               <li>Runs in the browser, works on a phone</li>
               <li>Good for facts, definitions and quick lookups</li>
             </ul>
-            <a class="btn" href="https://malwarenever-gif.github.io/krishdev-folderai/" target="_blank" rel="noopener">Try it &rarr;</a>
+            <a class="btn" href="https://krishships.github.io/krishdev-folderai/" target="_blank" rel="noopener">Try it &rarr;</a>
           </div>
         </div>
       </div>
@@ -427,6 +516,102 @@
   var ml = document.getElementById("mailLink");
   if (ml) { ml.href = "mailto:" + ml.dataset.u + "@" + ml.dataset.d; }
 
+  // ---------- site search ----------
+  var ITEMS = [
+    {t:"Home", d:"who I am, what I build", c:"Pages", tab:"home"},
+    {t:"Games", d:"four published Godot builds", c:"Pages", tab:"games"},
+    {t:"AI tools", d:"agent + Wikipedia answers", c:"Pages", tab:"ai"},
+    {t:"Contact", d:"Discord and email", c:"Pages", tab:"contact"},
+    {t:"Hire me", d:"small scoped jobs, fixed price", c:"Pages", tab:"contact"},
+    {t:"Under the Looks", d:"browser + Android game", c:"Games", tab:"games", ext:"https://got-this.itch.io/"},
+    {t:"not a souls like", d:"combat prototype", c:"Games", tab:"games", ext:"https://got-this.itch.io/"},
+    {t:"Adventure alone", d:"exploration build", c:"Games", tab:"games", ext:"https://got-this.itch.io/"},
+    {t:"trails Forgotten", d:"download only prototype", c:"Games", tab:"games", ext:"https://got-this.itch.io/"},
+    {t:"Godot", d:"prototypes, gameplay systems, export", c:"Games", tab:"games"},
+    {t:"Folder AI Agent", d:"coding assistant, Pollinations API", c:"AI tools", tab:"ai", ext:"https://krishships.github.io/krishdev-folderai/agent"},
+    {t:"Wikipedia answers", d:"no AI API, answers from the article", c:"AI tools", tab:"ai", ext:"https://krishships.github.io/krishdev-folderai/"},
+    {t:"itch.io", d:"all published games", c:"Links", ext:"https://got-this.itch.io/"},
+    {t:"Discord", d:"fastest way to reach me", c:"Links", ext:"https://discord.com/users/krishgamerzop"},
+    {t:"Email", d:"mail me directly", c:"Links", ext:"mailto:malwarenever@gmail.com"}
+  ];
+  var searchBox = document.getElementById("search"),
+      searchInput = document.getElementById("searchInput"),
+      searchResults = document.getElementById("searchResults"),
+      sel = 0, shown = [];
+
+  function renderSearch(q){
+    q = (q || "").trim().toLowerCase();
+    shown = ITEMS.filter(function(it){ return !q || (it.t + " " + it.d).toLowerCase().indexOf(q) > -1; }).slice(0, 8);
+    sel = 0;
+    if(!shown.length){ searchResults.innerHTML = '<div class="none">Nothing matches. Try "games", "agent" or "contact".</div>'; return; }
+    var order = ["Pages", "Games", "AI tools", "Links"], html = "", last = null, i = 0;
+    order.forEach(function(cat){
+      var group = shown.filter(function(it){ return it.c === cat; });
+      if(!group.length) return;
+      html += '<div class="grp">' + cat + '</div>';
+      group.forEach(function(it){
+        var idx = shown.indexOf(it);
+        html += '<a href="#" data-i="' + idx + '"' + (idx === 0 ? ' class="sel"' : '') + '>' +
+                '<span class="t">' + it.t + '</span><small>' + it.d + '</small></a>';
+        i++;
+      });
+    });
+    searchResults.innerHTML = html;
+  }
+  function goTo(it){
+    closeSearch();
+    if(it.tab) show(it.tab, true);
+    if(it.ext) window.open(it.ext, "_blank", "noopener");
+  }
+  var barSearch = document.getElementById("barSearch"),
+      barInput = document.getElementById("barSearchInput"),
+      barClose = document.getElementById("barSearchClose"),
+      tabsEl = document.querySelector(".tabs");
+
+  function openSearch(){
+    toggleMenu(false);
+    searchBox.hidden = false;
+    searchBox.classList.add("noinput");
+    barSearch.hidden = false;
+    document.body.classList.add("searching");
+    tabsEl.classList.add("hide");
+    barInput.value = "";
+    renderSearch("");
+    barInput.focus();
+  }
+  function closeSearch(){
+    searchBox.hidden = true;
+    barSearch.hidden = true;
+    document.body.classList.remove("searching");
+    tabsEl.classList.remove("hide");
+  }
+  barInput.addEventListener("input", function(){ renderSearch(barInput.value); });
+  barInput.addEventListener("keydown", function(e){
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault(); if(!shown.length) return;
+      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length;
+      Array.prototype.forEach.call(searchResults.querySelectorAll("a"), function(a, i){ a.classList.toggle("sel", i === sel); });
+    } else if(e.key === "Enter"){ e.preventDefault(); if(shown[sel]) goTo(shown[sel]); }
+    else if(e.key === "Escape"){ closeSearch(); }
+  });
+  barClose.addEventListener("click", function(e){ e.stopPropagation(); closeSearch(); });
+
+  searchResults.addEventListener("click", function(e){
+    var a = e.target.closest("a[data-i]"); if(!a) return;
+    e.preventDefault(); goTo(shown[+a.dataset.i]);
+  });
+  searchInput.addEventListener("input", function(){ renderSearch(searchInput.value); });
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault(); if(!shown.length) return;
+      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length;
+      Array.prototype.forEach.call(searchResults.querySelectorAll("a"), function(a, i){ a.classList.toggle("sel", i === sel); });
+    } else if(e.key === "Enter"){ e.preventDefault(); if(shown[sel]) goTo(shown[sel]); }
+    else if(e.key === "Escape"){ closeSearch(); }
+  });
+  document.addEventListener("click", function(e){ if(!searchBox.hidden && !searchBox.contains(e.target)) closeSearch(); });
+  document.addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openSearch(); } });
+
   // menu / search dropdown
   var menu = document.getElementById("menu");
   var menuBtn = document.getElementById("menuBtn"), gridBtn = document.getElementById("gridBtn"), searchBtn = document.getElementById("searchBtn");
@@ -436,7 +621,10 @@
     menuBtn.setAttribute("aria-expanded", String(open));
     gridBtn.setAttribute("aria-expanded", String(open));
   }
-  [menuBtn, gridBtn, searchBtn].forEach(function(b){ if(b) b.addEventListener("click", function(e){ e.stopPropagation(); toggleMenu(); }); });
+  [menuBtn, gridBtn].forEach(function(b){ if(b) b.addEventListener("click", function(e){ e.stopPropagation(); toggleMenu(); }); });
+  if(searchBtn) searchBtn.addEventListener("click", function(e){ e.stopPropagation(); openSearch(); });
+  var menuSearch = document.getElementById("menuSearch");
+  if(menuSearch) menuSearch.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openSearch(); });
   document.addEventListener("click", function(e){ if(!menu.contains(e.target)) toggleMenu(false); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") toggleMenu(false); });
   menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ toggleMenu(false); }); });
